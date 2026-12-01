@@ -1,9 +1,23 @@
 package ua.edu.ucu.apps.flowerstore.flower;
 
 /**
- * Flower colours. TODO: store the hex code of each colour (RED is "#FF0000") and return it from
- * toString(). Why is an enum better than a String field with a setter here?
+ * Flower colours, each with its hex code. An enum lets only these values through: a
+ * {@code setColor(String)} would accept "red", "#f00", "" or "banana" alike.
  */
 public enum FlowerColor {
-    RED, BLUE, WHITE, YELLOW
+    RED("#FF0000"),
+    BLUE("#0000FF"),
+    WHITE("#FFFFFF"),
+    YELLOW("#FFFF00");
+
+    private final String code;
+
+    FlowerColor(String code) {
+        this.code = code;
+    }
+
+    @Override
+    public String toString() {
+        return code;
+    }
 }
