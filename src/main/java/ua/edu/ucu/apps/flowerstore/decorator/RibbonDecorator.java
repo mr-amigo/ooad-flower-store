@@ -2,19 +2,21 @@ package ua.edu.ucu.apps.flowerstore.decorator;
 
 import ua.edu.ucu.apps.flowerstore.store.Item;
 
-/** TODO: see the price in the README. */
+/** Ties an item with a ribbon: +40. */
 public class RibbonDecorator extends ItemDecorator {
+    private static final double PRICE = 40;
+
     public RibbonDecorator(Item item) {
         super(item);
     }
 
     @Override
-    public double getPrice() {
-        throw new UnsupportedOperationException("TODO");
+    protected double extraPrice() {
+        return PRICE;
     }
 
     @Override
-    public String getDescription() {
-        throw new UnsupportedOperationException("TODO");
+    protected String extraDescription() {
+        return "with a ribbon";
     }
 }
